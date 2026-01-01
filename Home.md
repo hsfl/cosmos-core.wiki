@@ -12,3 +12,21 @@ COSMOS-core is a generic software framework primarily developed to operate small
 
 1. [[Installing Prerequisites]]
 1. [[Obtaining the Source Code]]
+
+
+
+## COSMOS Core – Coding Rules
+
+| Rule | Reason |
+|------|--------|
+| **Always use `std::abs` (never bare `abs`).** | Prevents overload ambiguity between `<cstdlib>` and `<cmath>`, especially with Clang. Makes intent explicit and ensures portability across compilers and platforms. |
+| **Always cast explicitly when calling `std::abs` on non-plain `int` types.** | Fixed-width integers (`int32_t`, `int64_t`, `uint8_t`, etc.) and typedefs can trigger ambiguous overload resolution. Explicit casts document intent and avoid compiler-dependent behavior. |
+
+### Example
+
+```cpp
+// ❌ Not allowed
+abs(face_idx);
+
+// ✅ Required
+std::abs(static_cast<int>(face_idx));
